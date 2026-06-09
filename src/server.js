@@ -20,7 +20,8 @@ const getCollectionName = (bank) => {
     'ICBC': 'ICBC',
     'SANTANDER': 'SANTANDER',
     'SUPERVILLE': 'SUPERVILLE',
-    'PERSONAL': 'PERSONAL'
+    'PERSONAL': 'PERSONAL',
+    'MERCADOPAGO': 'MERCADOPAGO'
   };
   return collections[bank.toUpperCase()];
 };
@@ -70,7 +71,7 @@ client.connect()
 // Get all benefits from all banks
 app.get('/api/benefits', async (req, res) => {
   try {
-    const banks = ['BBVA', 'CIUDAD', 'ICBC', 'SANTANDER', 'SUPERVILLE', 'PERSONAL'];
+    const banks = ['BBVA', 'CIUDAD', 'ICBC', 'SANTANDER', 'SUPERVILLE', 'PERSONAL', 'MERCADOPAGO'];
     const allBenefits = {};
 
     for (const bank of banks) {
